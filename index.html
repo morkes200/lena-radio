@@ -90,6 +90,12 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .stored button:hover{color:#e2a6a6}
 .stored.warn{color:#e0b48a}
 .stored.warn button{color:#e0b48a}
+.stored.cloud{padding-bottom:5px}
+.stored.cloud #cloudStat{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.cd{width:6px;height:6px;border-radius:50%;background:#6d7686;flex:0 0 auto}
+.cd.ok{background:#5fbf7a;box-shadow:0 0 6px rgba(95,191,122,.6)}
+.cd.busy{background:#c9a34e}
+.cd.bad{background:#d08a5a}
 ul.list{list-style:none;margin:0;padding:0 0 4px;overflow-y:auto;overflow-x:hidden;flex:1 1 auto;min-height:0}
 ul.list::-webkit-scrollbar{width:8px}
 ul.list::-webkit-scrollbar-thumb{background:#2b3240;border-radius:9px}
@@ -348,6 +354,10 @@ header{flex-wrap:wrap}
         <span id="countTxt">مفيش أغانى</span>
         <button id="clear" data-i18n="clearAll">مسح الكل</button>
       </div>
+      <div class="stored cloud" id="cloudRow">
+        <span id="cloudStat"><i class="cd" id="cloudDot"></i><span id="cloudTxt"></span></span>
+        <button type="button" id="cloudBtn" data-i18n="cloudLink">اربط بالسحابة</button>
+      </div>
       <div class="stored" id="storedRow" hidden>
         <span id="storedInfo"></span>
         <button type="button" id="storedClear" data-i18n="storedClear">امسح المحفوظ</button>
@@ -476,6 +486,8 @@ var el = {
   vol: $("vol"), nextTitle: $("nextTitle"), thenLine: $("thenLine"),
   list: $("list"), countTxt: $("countTxt"), clear: $("clear"), shuffle: $("shuffle"),
   storedRow: $("storedRow"), storedInfo: $("storedInfo"), storedClear: $("storedClear"),
+  cloudRow: $("cloudRow"), cloudStat: $("cloudStat"), cloudTxt: $("cloudTxt"), cloudDot: $("cloudDot"),
+  cloudBtn: $("cloudBtn"),
   addFiles: $("addFiles"), addFolder: $("addFolder"), fileInput: $("fileInput"),
   dirInput: $("dirInput"), drop: $("drop"),
   clock: $("clock"), onair: $("onair"), oaTime: $("oaTime"), oaDate: $("oaDate"),
@@ -505,6 +517,18 @@ var I18N = {
     clearAll: "مسح الكل",
     hint: "تقدر كمان تسحب فولدر الأغانى وترميه هنا. الأغانى بتتحفظ على الجهاز، ومش بتترفع على النت.",
     storedOn: "محفوظ على الجهاز: {n} أغنية · {size}",
+    cloudLink: "اربط بالسحابة",
+    cloudSyncNow: "زامن دلوقتي",
+    cloudOn: "متزامن · {n} أغنية",
+    cloudSyncing: "بيزامن… {a}/{b}",
+    cloudOff: "السحابة مش مربوطة",
+    cloudError: "السحابة مش متاحة — شغال من الجهاز",
+    cloudBadCode: "الكود مش صح — دوس وغيّره",
+    cloudAsk: "اكتب كود المحل",
+    cloudUploading: "بيرفع {a}/{b}…",
+    cloudPending: "فيه {n} أغنية لسه ما اترفعتش — دوس «زامن دلوقتي»",
+    cloudClearFail: "مسحت من الجهاز، بس مش قدرت أمسح من السحابة — اتأكد من النت والكود.",
+    cloudNeedCode: "محتاج كود المحل عشان أمسح من كل الأجهزة.",
     storedClear: "امسح المحفوظ",
     storedCleared: "اتمسح المحفوظ. الأغانى لسه شغالة دلوقتى، بس مش هتفتكرها المرة الجاية.",
     storeFull: "مساحة المتصفح امتلت فمش قادر يحفظ الأغانى. الراديو شغال عادى، بس الأغانى دى هتحتاج تضيفها تانى.",
@@ -569,6 +593,18 @@ var I18N = {
     clearAll: "Clear all",
     hint: "You can also drag a music folder here. Songs are saved on this device and never uploaded.",
     storedOn: "{n} songs saved on this device · {size}",
+    cloudLink: "Link cloud",
+    cloudSyncNow: "Sync now",
+    cloudOn: "Synced · {n} songs",
+    cloudSyncing: "Syncing… {a}/{b}",
+    cloudOff: "Cloud not linked",
+    cloudError: "Cloud unreachable — playing from this device",
+    cloudBadCode: "Wrong code — tap to change",
+    cloudAsk: "Enter the shop code",
+    cloudUploading: "Uploading {a}/{b}…",
+    cloudPending: "{n} songs still not uploaded — tap Sync now",
+    cloudClearFail: "Cleared on this device, but the cloud copy could not be removed — check the network and code.",
+    cloudNeedCode: "The shop code is needed to clear every device.",
     storedClear: "Clear saved",
     storedCleared: "Saved songs cleared. They still play now, but won't be here next time.",
     storeFull: "Browser storage is full, so the songs could not be saved. The radio still plays, but you'll need to add them again.",
@@ -821,6 +857,7 @@ function render(){
   }
   el.countTxt.textContent = has ? t("songsCount", { n: order.length }) : t("noSongs");
   updateStored();
+  renderCloud();
   renderOnAir();
   renderList();
 }
@@ -921,6 +958,7 @@ function addFiles(files){
   saveFiles(newIds.concat(resave));
   saveOrder();
   render();
+  cloudQueueUpload(newIds);
   return newIds.length;
 }
 
@@ -934,7 +972,7 @@ function removeSong(id){
     else if(idx === pos) pos = Math.min(pos, Math.max(0, order.length-1));
   }
   songs = songs.filter(function(x){ return x.id !== id; });
-  if(s){ try{ URL.revokeObjectURL(s.url); }catch(e){} if(s.key) idbDelFile(s.key); }
+  if(s){ try{ URL.revokeObjectURL(s.url); }catch(e){} if(s.key) idbDelFile(s.key); cloudDeleteSong(s); }
   saveOrder();
   if(wasCurrent){
     if(order.length) startSongAt(pos); else stopAll();
@@ -943,14 +981,21 @@ function removeSong(id){
   render();
 }
 
-function clearAll(){
+async function clearAll(){
   songs.forEach(function(s){ try{ URL.revokeObjectURL(s.url); }catch(e){} });
+  var hadCloud = songs.some(function(s){ return s.synced; });
   songs = []; order = []; pos = 0;
   storeWarn = ""; storedBytes = 0;
   idbClearFiles();
   if(window.indexedDB) idbDel("order").catch(function(){});
   stopAll();
   updateStored();
+  renderCloud();
+  if(hadCloud){
+    var ok = await cloudClearAll();
+    if(!ok){ setFolderMsg(cloudCode() ? "cloudClearFail" : "cloudNeedCode"); cloudState = "error"; }
+  }
+  renderCloud();
 }
 
 /* ===== مدة كل أغنية (اختيارى، بيقراها فى الخلفية) ===== */
@@ -998,6 +1043,8 @@ el.shuffle.addEventListener("change", function(){
   order = order.slice(0, pos + (mode==="song" ? 1 : 0)).concat(rest);
   render();
 });
+if(el.cloudBtn) el.cloudBtn.addEventListener("click", function(){ cloudLinkOrSync(); });
+window.addEventListener("online", function(){ if(cloudCode()) cloudSync(); });
 if(el.storedClear) el.storedClear.addEventListener("click", function(){
   idbClearFiles();
   if(window.indexedDB) idbDel("order").catch(function(){});
@@ -1268,6 +1315,219 @@ async function restoreSongs(){
 async function boot(){
   try{ await restoreSongs(); }catch(e){}
   try{ await restoreFolder(); }catch(e){}
+  try{ renderCloud(); }catch(e){}
+  try{ await cloudSync(); }catch(e){}
+}
+
+
+/* ===== السحابة: نفس المكتبة على كل الأجهزة ===== */
+var CLOUD = {
+  url: "https://vercuiuqtnpfptcrnnek.supabase.co",
+  key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZlcmN1aXVxdG5wZnB0Y3JubmVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzMDE4MzAsImV4cCI6MjA5OTg3NzgzMH0.6DdBNiyffN_dR1O14-O1HypoOhyWU2y0e6tnGnbgxJE",
+  email: "radio@lenafashion.shop"
+};
+var cloudState = "off";   // off | syncing | ok | error | badcode
+var cloudA = 0, cloudB = 0, cloudMode = "sync";
+var cloudToken = null, cloudExp = 0;
+
+function cloudCode(){ try{ return localStorage.getItem("lenaCloudCode") || ""; }catch(e){ return ""; } }
+function cloudPathFor(key){
+  var s = String(key || ""), h = 2166136261;
+  for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+  var ext = (/\.([a-z0-9]{2,5})$/i.exec(s) || [])[1];
+  return "s_" + h.toString(36) + "_" + s.length.toString(36) + "." + (ext ? ext.toLowerCase() : "mp3");
+}
+function setCloudCode(v){ try{ localStorage.setItem("lenaCloudCode", v || ""); }catch(e){} }
+function cloudHdr(extra){
+  var o = { "apikey": CLOUD.key };
+  if(cloudToken) o["Authorization"] = "Bearer " + cloudToken;
+  if(extra) for(var k in extra) o[k] = extra[k];
+  return o;
+}
+async function cloudSignIn(force){
+  var code = cloudCode();
+  if(!code) return false;
+  if(!force && cloudToken && Date.now() < cloudExp - 60000) return true;
+  try{
+    var r = await fetch(CLOUD.url + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { "apikey": CLOUD.key, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: CLOUD.email, password: code })
+    });
+    if(!r.ok){ cloudToken = null; cloudState = "badcode"; renderCloud(); return false; }
+    var d = await r.json();
+    cloudToken = d.access_token;
+    cloudExp = Date.now() + ((d.expires_in || 3600) * 1000);
+    return true;
+  }catch(e){ cloudState = "error"; renderCloud(); return false; }
+}
+async function cloudList(){
+  var r = await fetch(CLOUD.url + "/rest/v1/songs?select=key,title,path,size,dur&order=added_at.asc", { headers: cloudHdr() });
+  if(!r.ok) throw new Error("list " + r.status);
+  return await r.json();
+}
+async function cloudUploadSong(s){
+  var ok = await cloudSignIn();
+  if(!ok) return false;
+  var path = cloudPathFor(s.key);
+  try{
+    var up = await fetch(CLOUD.url + "/storage/v1/object/songs/" + path, {
+      method: "POST",
+      headers: cloudHdr({ "Content-Type": s.file.type || "audio/mpeg", "x-upsert": "true" }),
+      body: s.file
+    });
+    if(up.status === 401 || up.status === 403){
+      cloudToken = null;
+      if(await cloudSignIn(true)){
+        up = await fetch(CLOUD.url + "/storage/v1/object/songs/" + path, {
+          method: "POST",
+          headers: cloudHdr({ "Content-Type": s.file.type || "audio/mpeg", "x-upsert": "true" }),
+          body: s.file
+        });
+      }
+    }
+    if(!up.ok) return false;
+    var row = { key: s.key, title: s.name, path: path, size: s.file.size || 0, dur: s.dur || null };
+    var ins = await fetch(CLOUD.url + "/rest/v1/songs?on_conflict=key", {
+      method: "POST",
+      headers: cloudHdr({ "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=minimal" }),
+      body: JSON.stringify(row)
+    });
+    if(!ins.ok) return false;
+    s.synced = true;
+    return true;
+  }catch(e){ return false; }
+}
+async function cloudDeleteSong(s){
+  if(!s || !s.synced) return true;
+  var ok = await cloudSignIn();
+  if(!ok) return false;
+  try{
+    await fetch(CLOUD.url + "/rest/v1/songs?key=eq." + encodeURIComponent(s.key), { method: "DELETE", headers: cloudHdr({ "Prefer": "return=minimal" }) });
+    await fetch(CLOUD.url + "/storage/v1/object/songs/" + cloudPathFor(s.key), { method: "DELETE", headers: cloudHdr() });
+    return true;
+  }catch(e){ return false; }
+}
+async function cloudClearAll(){
+  var ok = await cloudSignIn();
+  if(!ok) return false;
+  try{
+    var rows = await cloudList();
+    for(var i = 0; i < rows.length; i++){
+      await fetch(CLOUD.url + "/storage/v1/object/songs/" + rows[i].path, { method: "DELETE", headers: cloudHdr() });
+    }
+    var r = await fetch(CLOUD.url + "/rest/v1/songs?id=not.is.null", { method: "DELETE", headers: cloudHdr({ "Prefer": "return=minimal" }) });
+    return r.ok;
+  }catch(e){ return false; }
+}
+function addSongFromBlob(key, title, file, dur){
+  if(songByKey(key)) return false;
+  var id = "s" + (++seq);
+  songs.push({ id: id, name: cleanName(title || file.name || "Audio"), url: URL.createObjectURL(file),
+               dur: dur || 0, key: key, file: file, stored: true, synced: true });
+  order.push(id);
+  return true;
+}
+async function cloudSync(){
+  if(cloudState === "syncing") return;
+  if(!cloudCode()){ cloudState = "off"; renderCloud(); return; }
+  if(!navigator.onLine){ cloudState = "error"; renderCloud(); return; }
+  cloudState = "syncing"; cloudMode = "sync"; cloudA = 0; cloudB = 0; renderCloud();
+  var rows;
+  try{ rows = await cloudList(); }
+  catch(e){ cloudState = "error"; renderCloud(); return; }
+
+  var inCloud0 = {};
+  rows.forEach(function(r){ inCloud0[r.key] = 1; });
+  songs.forEach(function(s){ if(inCloud0[s.key]) s.synced = true; });
+  var have = {};
+  songs.forEach(function(s){ have[s.key] = 1; });
+  var missing = rows.filter(function(r){ return !have[r.key]; });
+  cloudB = missing.length; cloudA = 0;
+  if(missing.length){ cloudMode = "down"; renderCloud(); }
+  for(var i = 0; i < missing.length; i++){
+    var r = missing[i];
+    try{
+      var res = await fetch(CLOUD.url + "/storage/v1/object/public/songs/" + r.path);
+      if(!res.ok) throw new Error("dl " + res.status);
+      var blob = await res.blob();
+      var file = new File([blob], (r.title || "Audio") + ".mp3", { type: blob.type || "audio/mpeg" });
+      await idbPutFile(r.key, file);
+      if(addSongFromBlob(r.key, r.title, file, r.dur)){ queueMeta([songs[songs.length - 1].id]); }
+    }catch(e){}
+    cloudA++; renderCloud();
+  }
+
+  var inCloud = {};
+  rows.forEach(function(r){ inCloud[r.key] = 1; });
+  var pending = songs.filter(function(s){ return !s.synced && !inCloud[s.key] && s.file; });
+  if(pending.length){
+    var ok = await cloudSignIn();
+    if(ok){
+      cloudMode = "up"; cloudA = 0; cloudB = pending.length; renderCloud();
+      for(var j = 0; j < pending.length; j++){ await cloudUploadSong(pending[j]); cloudA++; renderCloud(); }
+    }
+  }
+  if(songs.length) { saveOrder(); render(); }
+  var left = songs.filter(function(s){ return !s.synced; }).length;
+  cloudState = (cloudState === "badcode") ? "badcode" : (left ? "pending" : "ok");
+  renderCloud();
+}
+async function cloudQueueUpload(ids){
+  var list = [];
+  (ids || []).forEach(function(id){ var s = byId(id); if(s && s.file && !s.synced) list.push(s); });
+  if(!list.length) return;
+  if(!cloudCode()){ cloudState = "off"; renderCloud(); return; }
+  var ok = await cloudSignIn();
+  if(!ok) return;
+  cloudMode = "up"; cloudA = 0; cloudB = list.length; cloudState = "syncing"; renderCloud();
+  for(var i = 0; i < list.length; i++){
+    await cloudUploadSong(list[i]);
+    cloudA++; renderCloud();
+  }
+  var left = songs.filter(function(s){ return !s.synced; }).length;
+  cloudState = left ? "pending" : "ok";
+  renderCloud();
+}
+function renderCloud(){
+  if(!el.cloudTxt) return;
+  var synced = 0;
+  songs.forEach(function(s){ if(s.synced) synced++; });
+  var txt = "", dot = "", btn = "cloudLink", showBtn = true;
+  if(cloudState === "syncing"){
+    txt = t(cloudMode === "up" ? "cloudUploading" : "cloudSyncing", { a: cloudA, b: cloudB });
+    dot = "busy"; showBtn = false;
+  } else if(cloudState === "ok"){
+    txt = t("cloudOn", { n: synced }); dot = "ok"; btn = "cloudSyncNow";
+  } else if(cloudState === "pending"){
+    var left = songs.filter(function(s){ return !s.synced; }).length;
+    txt = t("cloudPending", { n: left }); dot = "bad"; btn = "cloudSyncNow";
+  } else if(cloudState === "badcode"){
+    txt = t("cloudBadCode"); dot = "bad"; btn = "cloudLink";
+  } else if(cloudState === "error"){
+    txt = t("cloudError"); dot = "bad"; btn = "cloudSyncNow";
+  } else {
+    txt = t("cloudOff"); dot = ""; btn = "cloudLink";
+  }
+  el.cloudTxt.textContent = txt;
+  if(el.cloudDot) el.cloudDot.className = "cd " + dot;
+  if(el.cloudBtn){ el.cloudBtn.textContent = t(btn); el.cloudBtn.hidden = !showBtn; }
+}
+function cloudAskCode(){
+  var v = "";
+  try{ v = window.prompt(t("cloudAsk"), "") || ""; }catch(e){ v = ""; }
+  v = (v || "").trim();
+  if(!v) return false;
+  setCloudCode(v);
+  cloudToken = null;
+  return true;
+}
+async function cloudLinkOrSync(){
+  if(cloudState === "off" || cloudState === "badcode" || !cloudCode()){
+    if(!cloudAskCode()) return;
+  }
+  cloudToken = null;
+  await cloudSync();
 }
 
 function setFolderMsg(key){
