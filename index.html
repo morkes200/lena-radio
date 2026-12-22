@@ -346,26 +346,28 @@ header{flex-wrap:wrap}
   main{flex-direction:row;align-items:stretch}
   .stage{flex:1 1 auto}
   .side{flex:0 0 46%;max-width:340px}
-  .deck{display:none}
+  .stage .deck{display:none}
+  .deck-oa{display:block;width:min(26vh,140px);height:min(26vh,140px)}
 }
 
-/* شاشة العرض (On Air) على الموبايل: نفس الترتيب بمقاسات مقروءة */
+/* شاشة العرض (On Air) على الموبايل: الاسطوانة والعنوان بيملو الشاشة */
 @media (max-width:900px){
-  .onair{padding:3.5vmin 4vmin}
+  .onair{padding:4vh 5vw}
+  .oa-top{gap:2vw;align-items:flex-start}
   .oa-brand{gap:8px}
-  .oa-brand .mark{width:clamp(26px,9vmin,44px);height:clamp(26px,9vmin,44px);border-radius:8px;font-size:clamp(11px,3.4vmin,16px)}
+  .oa-brand .mark{width:clamp(30px,4.8vh,46px);height:clamp(30px,4.8vh,46px);border-radius:8px;font-size:clamp(12px,2.2vh,17px)}
   .oa-brand .mark::after{inset:3px;border-radius:6px}
-  .oa-brand .wm-en{font-size:clamp(12px,3.6vmin,18px);letter-spacing:.2em}
-  .oa-brand .wm-ar{font-size:clamp(9px,2.6vmin,12px);margin-top:3px}
-  .oa-clock .t{font-size:clamp(22px,7.2vmin,40px)}
-  .oa-clock .d{font-size:clamp(9px,2.6vmin,12px);margin-top:3px}
-  .oa-mid{gap:12px}
-  .oa-chip{font-size:clamp(9px,2.6vmin,13px);padding:6px 16px;letter-spacing:.3em}
-  .oa-title{font-size:clamp(22px,8vmin,52px);-webkit-line-clamp:4;line-height:1.22}
-  .oa-sub{font-size:clamp(10px,3vmin,14px)}
-  .deck-oa{width:clamp(36px,13vmin,72px);height:clamp(36px,13vmin,72px);margin:0 auto 6px}
-  .oa-bottom{font-size:clamp(10px,3vmin,13px);gap:10px}
-  .oa-exit{padding:8px 16px;font-size:clamp(11px,3.2vmin,14px)}
+  .oa-brand .wm-en{font-size:clamp(11px,2vh,16px);letter-spacing:.18em}
+  .oa-brand .wm-ar{font-size:clamp(9px,1.7vh,12px);margin-top:3px}
+  .oa-clock .t{font-size:clamp(19px,4.2vh,34px);white-space:nowrap}
+  .oa-clock .d{font-size:clamp(9px,1.6vh,12px);margin-top:3px;white-space:nowrap}
+  .oa-mid{justify-content:space-evenly;gap:0;padding:1.5vh 0}
+  .deck-oa{width:min(30vh,215px);height:min(30vh,215px);margin:0 auto;opacity:1}
+  .oa-chip{font-size:clamp(10px,2.4vh,14px);padding:7px 18px;letter-spacing:.3em}
+  .oa-title{font-size:clamp(24px,5.8vh,50px);-webkit-line-clamp:3;line-height:1.2}
+  .oa-sub{font-size:clamp(11px,2.6vh,16px)}
+  .oa-bottom{font-size:clamp(10px,2.4vh,14px);gap:12px}
+  .oa-exit{padding:9px 18px;font-size:clamp(11px,2.5vh,15px)}
   .lock{gap:10px;padding:24px}
   .lock .ico{font-size:44px}
   .lock .lt{font-size:20px}
