@@ -361,10 +361,10 @@ header{flex-wrap:wrap}
   .oa-brand .wm-ar{font-size:clamp(9px,1.7vh,12px);margin-top:3px}
   .oa-clock .t{font-size:clamp(19px,4.2vh,34px);white-space:nowrap}
   .oa-clock .d{font-size:clamp(9px,1.6vh,12px);margin-top:3px;white-space:nowrap}
-  .oa-mid{justify-content:space-evenly;gap:0;padding:1.5vh 0}
-  .deck-oa{width:min(30vh,215px);height:min(30vh,215px);margin:0 auto;opacity:1}
+  .oa-mid{justify-content:center;gap:2.2vh;padding:1.5vh 0}
+  .deck-oa{width:min(36vh,300px);height:min(36vh,300px);margin:0 auto;opacity:1}
   .oa-chip{font-size:clamp(10px,2.4vh,14px);padding:7px 18px;letter-spacing:.3em}
-  .oa-title{font-size:clamp(24px,5.8vh,50px);-webkit-line-clamp:3;line-height:1.2}
+  .oa-title{font-size:clamp(24px,6.4vh,56px);-webkit-line-clamp:3;line-height:1.2}
   .oa-sub{font-size:clamp(11px,2.6vh,16px)}
   .oa-bottom{font-size:clamp(10px,2.4vh,14px);gap:12px}
   .oa-exit{padding:9px 18px;font-size:clamp(11px,2.5vh,15px)}
@@ -373,6 +373,17 @@ header{flex-wrap:wrap}
   .lock .lt{font-size:20px}
   .lock .ls{font-size:12.5px;max-width:34ch;line-height:1.8}
   .unlock{margin-top:10px;padding:12px 24px;font-size:13px}
+}
+
+/* موبايل بالعرض: شاشة العرض بمقاسات أصغر عشان متتقطعش */
+@media (max-width:900px) and (max-height:500px){
+  .onair{padding:3vh 4vw}
+  .oa-mid{gap:1.4vh}
+  .deck-oa{width:min(20vh,110px);height:min(20vh,110px)}
+  .oa-title{font-size:clamp(18px,5vh,32px)}
+  .oa-chip{font-size:10px;padding:4px 14px}
+  .oa-sub{font-size:clamp(10px,2.6vh,13px)}
+  .oa-clock .t{font-size:clamp(16px,5vh,24px)}
 }
 </style>
 </head>
