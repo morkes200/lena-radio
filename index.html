@@ -515,7 +515,7 @@ header{flex-wrap:wrap}
       </div>
       <label class="season" id="seasonRow">
         <input type="checkbox" id="seasonal">
-        <span class="s-txt"><b data-i18n="seasonalId">هوية الكريسماس</b><small data-i18n="seasonalHint">بتتبدل مع الهوية الثابتة</small></span>
+        <span class="s-txt"><b data-i18n="seasonalId">هوية الكريسماس</b><small data-i18n="seasonalHint">بتشتغل فى كل فاصل طول الموسم</small></span>
       </label>
       <div class="folderbar" id="folderBar" hidden>
         <span class="fb-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2h7A1.5 1.5 0 0 1 19 9.5v7A1.5 1.5 0 0 1 17.5 18h-13A1.5 1.5 0 0 1 3 16.5v-9Z"/></svg></span>
@@ -729,7 +729,7 @@ var I18N = {
     statusPaused: "متوقف مؤقتاً",
     idChip: "هوية المحل",
     seasonalId: "هوية الكريسماس",
-    seasonalHint: "بتتبدل مع الهوية الثابتة",
+    seasonalHint: "بتشتغل فى كل فاصل طول الموسم",
     trackChip: "أغنية {n} من {m}",
     idleTitleStart: "ابدأ الراديو",
     idleTitleReady: "اضغط ▶ وابدأ الراديو",
@@ -805,7 +805,7 @@ var I18N = {
     statusPaused: "Paused",
     idChip: "Station ID",
     seasonalId: "Christmas ident",
-    seasonalHint: "Rotates with the permanent one",
+    seasonalHint: "Plays on every ident through the season",
     trackChip: "Track {n} of {m}",
     idleTitleStart: "Start the radio",
     idleTitleReady: "Press ▶ to start the radio",
@@ -906,7 +906,6 @@ var idIndex = 0;
 try{ idIndex = parseInt(localStorage.getItem("lenaIdIdx") || "0", 10) || 0; }catch(e){ idIndex = 0; }
 var seasonalOn = true;
 try{ seasonalOn = (localStorage.getItem("lenaSeasonal") !== "0"); }catch(e){ seasonalOn = true; }
- if(seasonalOn){ idIndex = 1; }
 var gains = {};
 try{ gains = JSON.parse(localStorage.getItem("lenaGain") || "{}") || {}; }catch(e){ gains = {}; }
 var gainQ = [], gainBusy = false;
@@ -970,12 +969,8 @@ function playId(){
   if(!PANES || !order.length) return;
   var p = PANES.id;
   var file = ID_A;
-  if(seasonalOn){
-    file = (idIndex % 2 === 0) ? ID_A : ID_B;
-    idIndex = (idIndex + 1) % 2;
-  } else {
-    idIndex = 0;
-  }
+  file = seasonalOn ? ID_B : ID_A;
+  idIndex = 0;
   idFile = file;
    try{ localStorage.setItem("lenaIdIdx", String(idIndex)); }catch(e){}
   try{ p.el.src = file; p.el.currentTime = 0; }catch(e){}
@@ -1360,7 +1355,6 @@ function applySeasonal(){
 if(el.seasonal){
   el.seasonal.addEventListener("change", function(){
     seasonalOn = !!this.checked;
-    if(seasonalOn){ idIndex = 1; try{ localStorage.setItem("lenaIdIdx", "1"); }catch(e){} }
      try{ localStorage.setItem("lenaSeasonal", seasonalOn ? "1" : "0"); }catch(e){}
     applySeasonal();
     render();
