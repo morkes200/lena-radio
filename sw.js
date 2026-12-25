@@ -1,6 +1,6 @@
 /* راديو لينا فاشون - service worker
    بيخلّى البرنامج يفتح من غير نت، والملفات الأساسية محفوظة على الجهاز. */
-var CACHE = 'lena-radio-v7';
+var CACHE = 'lena-radio-v8';
 var SHELL = [
   './',
   'index.html',

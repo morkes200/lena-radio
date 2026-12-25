@@ -900,12 +900,13 @@ function cleanName(n){
 /* ===== تشغيل ===== */
 var PANES = null;              // a | b | id
 var actKey = "a";
-var idOn = false, idTimer = null, idStopTimer = null;
+var idOn = false, idTimer = null, idStopTimer = null; var idFile = "ident_welcome.mp3";
 var songsSinceId = 0;
 var idIndex = 0;
 try{ idIndex = parseInt(localStorage.getItem("lenaIdIdx") || "0", 10) || 0; }catch(e){ idIndex = 0; }
 var seasonalOn = true;
 try{ seasonalOn = (localStorage.getItem("lenaSeasonal") !== "0"); }catch(e){ seasonalOn = true; }
+ if(seasonalOn){ idIndex = 1; }
 var gains = {};
 try{ gains = JSON.parse(localStorage.getItem("lenaGain") || "{}") || {}; }catch(e){ gains = {}; }
 var gainQ = [], gainBusy = false;
@@ -975,7 +976,8 @@ function playId(){
   } else {
     idIndex = 0;
   }
-  try{ localStorage.setItem("lenaIdIdx", String(idIndex)); }catch(e){}
+  idFile = file;
+   try{ localStorage.setItem("lenaIdIdx", String(idIndex)); }catch(e){}
   try{ p.el.src = file; p.el.currentTime = 0; }catch(e){}
   rampNode(p.g, 1, 0.05);
   var pr = p.el.play();
@@ -1156,7 +1158,7 @@ function render(){
 
   if(mode==="song"){
     var s = songAt(pos);
-    el.chip.textContent = idOn ? t("idChip") : t("trackChip", { n: pos+1, m: order.length });
+    el.chip.textContent = idOn ? (idFile === ID_B ? t("seasonalId") : t("idChip")) : t("trackChip", { n: pos+1, m: order.length });
     el.chip.className = idOn ? "chip id" : "chip song";
     el.nowTitle.textContent = s ? s.name : "—";
     el.nowSub.textContent = shuffleOn ? t("shuffled") : t("inOrder");
@@ -1191,7 +1193,7 @@ function renderOnAir(){
   var has = order.length > 0;
   var cur = (mode === "song") ? songAt(pos) : null;
   el.oaTitle.textContent = !has ? t("docTitle") : (cur ? cur.name : t("docTitle"));
-  el.oaChip.textContent = idOn ? t("idChip") : (playing ? "ON AIR" : (mode === "idle" ? t("onAirReady") : t("statusStopped")));
+  el.oaChip.textContent = idOn ? (idFile === ID_B ? t("seasonalId") : t("idChip")) : (playing ? "ON AIR" : (mode === "idle" ? t("onAirReady") : t("statusStopped")));
   el.oaSub.textContent = !has ? t("oaSubNone") :
     (t("oaSubTrack", { n: pos+1, m: order.length }) + (shuffleOn ? t("oaSubShuffle") : ""));
   var nx = "—";
@@ -1358,7 +1360,8 @@ function applySeasonal(){
 if(el.seasonal){
   el.seasonal.addEventListener("change", function(){
     seasonalOn = !!this.checked;
-    try{ localStorage.setItem("lenaSeasonal", seasonalOn ? "1" : "0"); }catch(e){}
+    if(seasonalOn){ idIndex = 1; try{ localStorage.setItem("lenaIdIdx", "1"); }catch(e){} }
+     try{ localStorage.setItem("lenaSeasonal", seasonalOn ? "1" : "0"); }catch(e){}
     applySeasonal();
     render();
   });
