@@ -1130,6 +1130,7 @@ function wirePane(key){
     if(PANES && PANES[key] === activePane()){ playing = true; render(); }
   });
   elx.addEventListener("pause", function(){
+    if(idOn) return;
     if(PANES && PANES[key] === activePane()){ playing = false; render(); }
   });
   elx.addEventListener("ended", function(){
