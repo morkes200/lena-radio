@@ -1038,7 +1038,9 @@ function startSongAt(i, fade){
     var curPane = PANES[actKey];
     if(curPane){
       rampNode(curPane.g, 0, 0.35);
-      (function(c){ setTimeout(function(){ try{ if(!idOn) c.el.pause(); }catch(e){} }, 420); })(curPane);
+      setTimeout(function(){
+        try{ PANES.a.el.pause(); PANES.b.el.pause(); }catch(e){}
+      }, 420);
     }
     render();
     setTimeout(function(){ playId(); render(); }, 450);
