@@ -977,7 +977,7 @@ function playId(){
   rampNode(p.g, 1, 0.05);
   var pr = p.el.play();
   if(pr && pr.catch) pr.catch(function(){ idOn = false; render(); });
-  idOn = true;
+  idOn = true; playing = true; mode = "song";
   clearTimeout(idTimer); clearTimeout(idStopTimer);
   idTimer = setTimeout(endId, Math.max(1500, (ID_DUR - 0.4) * 1000));
   render();
