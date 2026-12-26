@@ -900,7 +900,7 @@ function cleanName(n){
 /* ===== تشغيل ===== */
 var PANES = null;              // a | b | id
 var actKey = "a";
-var idOn = false, idTimer = null, idStopTimer = null; var idFile = "ident_welcome.mp3";
+var idOn = false, idTimer = null, idStopTimer = null; var idFile = "ident_welcome.mp3"; var pendingSong = null;
 var songsSinceId = 0;
 var idIndex = 0;
 try{ idIndex = parseInt(localStorage.getItem("lenaIdIdx") || "0", 10) || 0; }catch(e){ idIndex = 0; }
@@ -978,8 +978,6 @@ function playId(){
   var pr = p.el.play();
   if(pr && pr.catch) pr.catch(function(){ idOn = false; render(); });
   idOn = true;
-  var a = activePane();
-  if(a && a.duck) rampNode(a.duck, Math.pow(10, -ID_DUCK / 20), 0.35);
   clearTimeout(idTimer); clearTimeout(idStopTimer);
   idTimer = setTimeout(endId, Math.max(1500, (ID_DUR - 0.4) * 1000));
   render();
@@ -998,6 +996,10 @@ function endId(){
     try{ PANES.id.el.pause(); }catch(e){}
   }, 500);
   render();
+  if(pendingSong !== null){
+    var pi = pendingSong; pendingSong = null;
+    setTimeout(function(){ startSongAt(pi, 0.5); }, 260);
+  }
 }
 function stopId(){
   clearTimeout(idTimer); clearTimeout(idStopTimer);
@@ -1029,6 +1031,19 @@ function startSongAt(i, fade){
     try{ songA.src = s.url; songA.play(); }catch(e){}
     mode = "song"; playing = true; resetProgress(s.dur); render(); return;
   }
+  if(songsSinceId + 1 >= ID_EVERY){
+    songsSinceId = 0;
+    pendingSong = pos;
+    mode = "song"; playing = true;
+    var curPane = PANES[actKey];
+    if(curPane){
+      rampNode(curPane.g, 0, 0.35);
+      (function(c){ setTimeout(function(){ try{ if(!idOn) c.el.pause(); }catch(e){} }, 420); })(curPane);
+    }
+    render();
+    setTimeout(function(){ playId(); render(); }, 450);
+    return;
+  }
   var from = PANES[actKey];
   var to = PANES[actKey === "a" ? "b" : "a"];
   loadPane(to, s);
@@ -1041,7 +1056,6 @@ function startSongAt(i, fade){
   mode = "song"; fadingOut = false; playing = true;
   resetProgress(s.dur);
   songsSinceId++;
-  if(songsSinceId >= ID_EVERY){ songsSinceId = 0; playId(); }
   var nx = songAt((pos + 1) % order.length);
   if(nx && !nx.g) queueGain([nx.id]);
   if(!s.g) queueGain([s.id]);
