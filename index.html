@@ -1040,7 +1040,7 @@ function startSongAt(i, fade){
       rampNode(curPane.g, 0, 0.35);
       setTimeout(function(){
         try{ PANES.a.el.pause(); PANES.b.el.pause(); }catch(e){}
-        if(idOn){ playing = true; mode = "song"; render(); }
+        playing = true; mode = "song"; render();
       }, 420);
     }
     render();
