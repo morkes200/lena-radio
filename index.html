@@ -86,16 +86,18 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
   border:1px solid var(--line);border-radius:11px;padding:0 11px;height:40px;cursor:pointer;user-select:none}
 .toggle input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer}
 .listhead{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut);
-  padding:0 4px 8px}
-.listhead button{background:none;border:none;color:var(--mut);font-size:12px;cursor:pointer;font-family:inherit}
-.listhead button:hover{color:#e2a6a6}
+  padding:2px 4px 9px;gap:8px}
+.listhead button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:#aeb6c2;font-size:11px;
+  cursor:pointer;font-family:inherit;padding:3px 11px;border-radius:999px;line-height:1.7;transition:.15s}
+.listhead button:hover{color:#e6dcc8;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
 .stored{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;
-  color:#6d7686;padding:0 4px 7px;line-height:1.5;flex-wrap:wrap}
+  color:#7d8695;padding:0 4px 8px;line-height:1.5;flex-wrap:wrap}
 .stored span{min-width:0;overflow-wrap:anywhere}
 .stored[hidden]{display:none}
-.stored button{background:none;border:none;color:#8b93a2;font-size:11px;cursor:pointer;font-family:inherit;
-  padding:0;text-decoration:underline;text-underline-offset:2px}
-.stored button:hover{color:#e2a6a6}
+.stored button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:#aeb6c2;font-size:11px;
+  cursor:pointer;font-family:inherit;padding:3px 11px;border-radius:999px;line-height:1.7;transition:.15s;text-decoration:none}
+.stored button:hover{color:#e6dcc8;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+#clear:hover,#storedClear:hover{color:#e2a6a6;border-color:rgba(224,162,162,.45);background:rgba(224,162,162,.08)}
 .stored.warn{color:#e0b48a}
 .stored.warn button{color:#e0b48a}
 .stored.cloud{padding-bottom:5px}
@@ -120,12 +122,17 @@ li.row.cur{background:rgba(201,163,78,.12);color:#fff}
 li.row.cur .num{color:var(--gold2)}
 li.row.cur .nm{font-weight:600}
 li.row.nxt{box-shadow:inset 0 0 0 1px rgba(201,163,78,.18)}
-.empty{padding:22px 14px;text-align:center;color:var(--mut);font-size:13px;line-height:2}
+.empty{padding:26px 16px;text-align:center;color:var(--mut);font-size:13px;line-height:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:190px}
+.empty .em-ico{display:block;margin:0 auto 14px;opacity:.85}
 .empty b{color:#e6dcc6}
 .drop{position:fixed;inset:0;background:rgba(10,12,16,.86);backdrop-filter:blur(3px);z-index:50;
   display:none;place-items:center;text-align:center;font-size:18px;color:var(--gold2)}
 .drop.show{display:grid}
-.drop div{border:2px dashed rgba(201,163,78,.5);border-radius:22px;padding:44px 34px}
+.drop .dropbox{border:2px dashed rgba(201,163,78,.42);border-radius:26px;padding:6vmin 7vmin;
+  display:flex;flex-direction:column;align-items:center;gap:1.6vmin;background:rgba(201,163,78,.045)}
+.drop .dt{font-size:3vmin;color:#eed08a;font-weight:600}
+.drop .ds{font-size:1.5vmin;color:#9aa2ae;letter-spacing:.02em}
 .hint{font-size:11.5px;color:#6d7686;line-height:1.75;padding:9px 4px 2px;flex:0 0 auto;position:relative}
 .hint::before{content:"";position:absolute;left:0;right:0;top:-30px;height:30px;pointer-events:none;
   background:linear-gradient(to top,#151920 45%,rgba(21,25,32,0))}
@@ -597,7 +604,7 @@ header{flex-wrap:wrap}
   <button class="unlock" id="unlockBtn"><span class="fillbar" id="unlockFill"></span><span data-i18n="holdToUnlock">اضغط مطوّل للفتح</span></button>
 </div>
 
-<div class="drop" id="drop"><div><span data-i18n="dropHere">سيب الملفات هنا</span><br><small style="color:#98a0ad;font-size:13px">mp3 / m4a / wav / aac / ogg</small></div></div>
+<div class="drop" id="drop"><div class="dropbox"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#c9a34e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg><span class="dt" data-i18n="dropHere">سيب الملفات هنا</span><small class="ds">mp3 / m4a / wav / aac / ogg</small></div></div>
 
 <input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" multiple hidden>
 <input type="file" id="dirInput" webkitdirectory directory multiple hidden>
@@ -760,7 +767,7 @@ var I18N = {
     nextFirst: "أول أغنية",
     songsCount: "{n} أغنية",
     noSongs: "مفيش أغانى",
-    emptyHtml: "لسه مفيش أغانى.<br><b>دوس «أضف فولدر»</b> واختار فولدر أغانيك،<br>والبرنامج هيشغّل هوية المحل بين كل كام أغنية لوحده.",
+    emptyHtml: "<svg class='em-ico' viewBox='0 0 24 24' width='36' height='36' fill='none' stroke='#c9a34e' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'><path d='M9 17.5V6l9.5-1.9v11.4'/><circle cx='6.6' cy='17.6' r='2.4'/><circle cx='16.1' cy='15.7' r='2.4'/></svg>لسه مفيش أغانى.<br><b>دوس «أضف فولدر»</b> واختار فولدر أغانيك،<br>والبرنامج هيشغّل هوية المحل بين كل كام أغنية لوحده.",
     confirmClear: "تشيل كل الأغانى من القائمة؟",
     fileError: "الملف ده مش مقروء، هنعدّيه",
     removeSong: "شيل الأغنية",
@@ -836,7 +843,7 @@ var I18N = {
     nextFirst: "First song",
     songsCount: "{n} songs",
     noSongs: "No songs",
-    emptyHtml: "No songs yet.<br><b>Press «Add folder»</b> and pick your music folder.<br>The app plays a station ID every few songs.",
+    emptyHtml: "<svg class='em-ico' viewBox='0 0 24 24' width='36' height='36' fill='none' stroke='#c9a34e' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'><path d='M9 17.5V6l9.5-1.9v11.4'/><circle cx='6.6' cy='17.6' r='2.4'/><circle cx='16.1' cy='15.7' r='2.4'/></svg>No songs yet.<br><b>Press «Add folder»</b> and pick your music folder.<br>The app plays a station ID every few songs.",
     confirmClear: "Remove all songs from the list?",
     fileError: "This file can't be played, skipping it",
     removeSong: "Remove song",
@@ -1224,6 +1231,8 @@ function render(){
     el.nextTitle.textContent = "—"; el.thenLine.textContent = "";
   }
   el.countTxt.textContent = has ? t("songsCount", { n: order.length }) : t("noSongs");
+  if(el.clear) el.clear.hidden = !has;
+  var upEl = document.querySelector(".upnext"); if(upEl) upEl.hidden = !has;
   updateStored();
   renderCloud();
   renderOnAir();
