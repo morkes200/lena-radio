@@ -138,15 +138,10 @@ li.row.nxt{box-shadow:inset 0 0 0 1px rgba(201,163,78,.18)}
 .hint::before{content:"";position:absolute;left:0;right:0;top:-30px;height:30px;pointer-events:none;
   background:linear-gradient(to top,#151920 45%,rgba(21,25,32,0))}
 .chip.id{border-color:rgba(201,163,78,.6);color:#f0dca8;background:rgba(201,163,78,.14);font-weight:600}
-.season{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:11px;
-  padding:7px 10px;margin:0 0 10px;cursor:pointer;user-select:none;background:rgba(255,255,255,.02);transition:.15s}
-.season:hover{border-color:#3b4356}
-.season input{accent-color:var(--gold);width:16px;height:16px;cursor:pointer;flex:0 0 auto;margin:0}
-.season .s-txt{display:flex;flex-direction:column;line-height:1.3;min-width:0}
-.season .s-txt b{font-size:12.5px;font-weight:600;color:#dfe4ec}
-.season .s-txt small{font-size:10.5px;color:var(--mut)}
-.season.on{border-color:rgba(201,163,78,.55);background:rgba(201,163,78,.09)}
-.season.on .s-txt b{color:#f0dca8}
+.season .s-lbl{font-weight:600;white-space:nowrap}
+.toggle.on{border-color:rgba(201,163,78,.55);background:rgba(201,163,78,.12);color:#f0dca8}
+.toggle.on .s-lbl{color:#f0dca8}
+.season-note{font-size:10.5px;color:#6d7686;line-height:1.5;padding:0 4px 10px;margin-top:-3px}
 .credit{font-size:9.5px;color:#5a616e;line-height:1.45;padding:4px 3px 2px;flex:0 0 auto}
 @media (max-height:700px){
   header{padding-bottom:10px}
@@ -178,6 +173,7 @@ header{flex-wrap:wrap}
   font-size:18px;letter-spacing:.3em;text-transform:uppercase;color:#f6eedd}
 .wm-ar{font-size:11.5px;color:var(--gold);letter-spacing:.05em;margin-top:4px}
 .topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.topbar-btns{display:flex;align-items:center;gap:8px}
 .btn.small{height:38px;padding:0 13px;border-radius:11px;font-size:12.5px}
 .btn.small.gold{border-color:rgba(201,163,78,.55);color:#eed08a;background:rgba(201,163,78,.08)}
 .clock{font-variant-numeric:tabular-nums;color:#e6dcc8;font-size:14px;letter-spacing:.05em;padding:0 4px}
@@ -294,16 +290,15 @@ header{flex-wrap:wrap}
   .app{height:100vh;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;overflow:hidden;
     padding:calc(7px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
 
-  header{display:grid;grid-template-columns:auto 1fr auto auto;column-gap:7px;row-gap:6px;
-    align-items:center;flex:0 0 auto;padding:0 0 6px}
+  header{display:grid;grid-template-columns:auto auto 1fr auto;column-gap:8px;row-gap:6px;
+    align-items:center;flex:0 0 auto;padding:0 0 7px}
   .topbar-actions{display:contents}
   .brand{grid-area:1/1/2/2;gap:7px;min-width:0}
+  .status{grid-area:1/2/2/3;justify-self:start}
   .clock{grid-area:1/3/2/4;justify-self:end}
   .lang{grid-area:1/4/2/5;justify-self:end}
-  .status{grid-area:2/1/3/2;justify-self:start}
-  #btnOnAir{grid-area:2/2/3/3;justify-self:end}
-  #btnFull{grid-area:2/3/3/4;justify-self:end}
-  #btnLock{grid-area:2/4/3/5;justify-self:end}
+  .topbar-btns{grid-area:2/1/3/-1;display:flex;gap:6px;width:100%}
+  .topbar-btns .btn{flex:1 1 0;min-width:0;justify-content:center}
   .brand .mark{width:30px;height:30px;border-radius:9px;font-size:12.5px}
   .brand .mark::after{inset:3px;border-radius:6px}
   .wm-en{font-size:13px;letter-spacing:.16em}
@@ -334,10 +329,11 @@ header{flex-wrap:wrap}
 
   .side{flex:1 1 auto;min-height:0;max-height:none;overflow:hidden;padding:9px 9px 5px}
   .side > *{flex:0 0 auto}
-  .loadrow{gap:6px;margin-bottom:7px}
-  .loadrow .btn{height:30px;font-size:11px;border-radius:9px;padding:0 9px}
-  .toggle{height:30px;font-size:10.5px;padding:0 8px;gap:5px;border-radius:9px}
+  .loadrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:5px}
+  .loadrow .btn{height:30px;font-size:11px;border-radius:9px;padding:0 6px;width:100%;justify-content:center}
+  .toggle{height:30px;font-size:10.5px;padding:0 8px;gap:5px;border-radius:9px;justify-content:center;width:100%}
   .toggle input{width:13px;height:13px}
+  .season-note{font-size:9.5px;padding:0 3px 7px;margin-top:-1px}
   .folderbar{padding:5px 8px;font-size:10.5px;margin-bottom:6px;gap:5px;border-radius:9px}
   .folderbar .fb-btn{padding:4px 8px;font-size:10.5px;border-radius:7px}
   .folder-msg{font-size:10.5px;padding:6px 8px;margin-bottom:6px;line-height:1.6}
@@ -351,10 +347,7 @@ header{flex-wrap:wrap}
   li.row .rm{font-size:14px}
   .empty{padding:14px 10px;font-size:11.5px;line-height:1.8}
   .hint{font-size:9.5px;line-height:1.5;padding:5px 3px 0}
-  .season{padding:5px 8px;margin-bottom:6px;gap:7px;border-radius:9px}
-  .season input{width:14px;height:14px}
-  .season .s-txt b{font-size:11px}
-  .season .s-txt small{font-size:9px}
+  .toggle .s-lbl{font-size:10.5px}
   .credit{font-size:8.5px;padding:3px 2px 0}
 }
 
@@ -472,9 +465,11 @@ header{flex-wrap:wrap}
       </div>
       <span class="clock" id="clock" dir="ltr">--:--</span>
       <span class="status" id="status"><span class="pip"></span><span id="statusTxt">متوقف</span></span>
-      <button class="btn small gold" id="btnOnAir" data-i18n="onAirScreen">شاشة العرض</button>
-      <button class="btn small" id="btnFull" data-i18n="fullscreen">ملء الشاشة</button>
-      <button class="btn small" id="btnLock" data-i18n="lock">قفل</button>
+      <div class="topbar-btns">
+        <button class="btn small gold" id="btnOnAir" data-i18n="onAirScreen">شاشة العرض</button>
+        <button class="btn small" id="btnFull" data-i18n="fullscreen">ملء الشاشة</button>
+        <button class="btn small" id="btnLock" data-i18n="lock">قفل</button>
+      </div>
     </div>
   </header>
 
@@ -537,11 +532,12 @@ header{flex-wrap:wrap}
         <button class="btn" id="addFiles" data-i18n="addSongs">+ أضف أغاني</button>
         <button class="btn" id="addFolder" data-i18n="addFolder">+ أضف فولدر</button>
         <label class="toggle"><input type="checkbox" id="shuffle" checked> <span data-i18n="shuffle">ترتيب عشوائى</span></label>
+        <label class="toggle season" id="seasonRow">
+          <input type="checkbox" id="seasonal">
+          <span class="s-lbl" data-i18n="seasonalId">هوية الكريسماس</span>
+        </label>
       </div>
-      <label class="season" id="seasonRow">
-        <input type="checkbox" id="seasonal">
-        <span class="s-txt"><b data-i18n="seasonalId">هوية الكريسماس</b><small data-i18n="seasonalHint">بتشتغل فى كل فاصل طول الموسم</small></span>
-      </label>
+      <div class="season-note" data-i18n="seasonalHint">بتشتغل فى كل فاصل طول الموسم</div>
       <div class="folderbar" id="folderBar" hidden>
         <span class="fb-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2h7A1.5 1.5 0 0 1 19 9.5v7A1.5 1.5 0 0 1 17.5 18h-13A1.5 1.5 0 0 1 3 16.5v-9Z"/></svg></span>
         <span class="fb-name" id="folderName"></span>
