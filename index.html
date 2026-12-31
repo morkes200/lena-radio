@@ -255,8 +255,11 @@ header{flex-wrap:wrap}
 .folderbar .fb-btn{border:1px solid rgba(201,163,78,.55);background:rgba(201,163,78,.14);color:#f0dca8;
   border-radius:8px;padding:5px 10px;font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap}
 .folderbar .fb-btn:hover{background:rgba(201,163,78,.22)}
-.folderbar .fb-x{border:0;background:none;color:#7d8593;font-size:16px;line-height:1;cursor:pointer;padding:0 2px}
-.folderbar .fb-x:hover{color:#e2a6a6}
+.folderbar .fb-x{border:1px solid transparent;background:none;color:#8b93a1;font-size:20px;line-height:1;
+  cursor:pointer;padding:1px 10px 3px;margin-left:2px;border-radius:8px;font-family:inherit;
+  transition:color .15s,border-color .15s,background .15s}
+.folderbar .fb-x:hover,.folderbar .fb-x:focus-visible{color:#e2a6a6;border-color:rgba(224,162,162,.45);
+  background:rgba(224,162,162,.08);outline:none}
 .folder-msg{font-size:12px;color:#e0b48a;background:rgba(224,180,138,.08);border:1px solid rgba(224,180,138,.25);
   border-radius:10px;padding:8px 10px;margin:0 0 10px;line-height:1.7}
 .folder-msg[hidden]{display:none}
