@@ -107,11 +107,12 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 ul.list{list-style:none;margin:0;padding:0 0 4px;overflow-y:auto;overflow-x:hidden;flex:1 1 auto;min-height:0}
 ul.list::-webkit-scrollbar{width:8px}
 ul.list::-webkit-scrollbar-thumb{background:#2b3240;border-radius:9px}
-li.row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:11px;cursor:pointer;
+li.row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:11px;cursor:pointer;flex:0 0 auto;overflow:hidden;
   font-size:13.5px;color:#cfd5df}
 li.row:hover{background:rgba(255,255,255,.045)}
 li.row .num{width:20px;text-align:center;color:#6d7686;font-size:12px;font-variant-numeric:tabular-nums}
-li.row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li.row .nm{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  direction:ltr;text-align:right;unicode-bidi:plaintext}
 li.row .tm{font-size:11.5px;color:#6d7686;font-variant-numeric:tabular-nums}
 li.row .rm{background:none;border:none;color:#5f6775;font-size:15px;cursor:pointer;padding:0 2px;line-height:1}
 li.row .rm:hover{color:#e2a6a6}
@@ -125,7 +126,9 @@ li.row.nxt{box-shadow:inset 0 0 0 1px rgba(201,163,78,.18)}
   display:none;place-items:center;text-align:center;font-size:18px;color:var(--gold2)}
 .drop.show{display:grid}
 .drop div{border:2px dashed rgba(201,163,78,.5);border-radius:22px;padding:44px 34px}
-.hint{font-size:11.5px;color:#6d7686;line-height:1.75;padding:8px 4px 2px;flex:0 0 auto}
+.hint{font-size:11.5px;color:#6d7686;line-height:1.75;padding:9px 4px 2px;flex:0 0 auto;position:relative}
+.hint::before{content:"";position:absolute;left:0;right:0;top:-30px;height:30px;pointer-events:none;
+  background:linear-gradient(to top,#151920 45%,rgba(21,25,32,0))}
 .chip.id{border-color:rgba(201,163,78,.6);color:#f0dca8;background:rgba(201,163,78,.14);font-weight:600}
 .season{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:11px;
   padding:7px 10px;margin:0 0 10px;cursor:pointer;user-select:none;background:rgba(255,255,255,.02);transition:.15s}
