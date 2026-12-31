@@ -191,31 +191,42 @@ header{flex-wrap:wrap}
 .oa-brand .wm-ar{font-size:1.4vmin;margin-top:.5vmin}
 .oa-clock{display:flex;flex-direction:column;align-items:flex-start;line-height:1;text-align:left}
 .oa-clock .t{font-size:7vmin;font-variant-numeric:tabular-nums;color:#f6efe1}
-.oa-clock .d{font-size:1.5vmin;color:#9aa1ad;margin-top:1vmin}
+.oa-clock .d{font-size:2.1vmin;color:#bcc3ce;margin-top:1.5vmin;letter-spacing:.02em}
 .oa-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vmin;flex:1;min-height:0}
 .oa-chip{font-size:1.6vmin;letter-spacing:.42em;color:#0e1014;background:linear-gradient(160deg,#eed08a,#c9a34e);
   padding:.9vmin 2.4vmin;border-radius:99px;font-weight:800}
 .oa-title{font-size:clamp(24px,7.5vmin,132px);font-weight:700;line-height:1.16;margin:0;max-width:92%;
   overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .oa-sub{font-size:1.9vmin;color:#a9b0bb}
-.oa-bottom{display:flex;align-items:center;justify-content:space-between;gap:3vmin;font-size:1.9vmin;color:#a9b0bb}
+.oa-bottom{display:flex;align-items:center;justify-content:space-between;gap:3vmin;font-size:2.15vmin;color:#b6bdc8;padding-bottom:1.8vmin}
 .oa-bottom b{color:#f0e6d2}
-.oa-progress{position:absolute;left:0;right:0;bottom:0;height:.6vmin;background:rgba(255,255,255,.07)}
+.oa-progress{position:absolute;left:0;right:0;bottom:0;height:.55vmin;background:rgba(255,255,255,.07);border-radius:99px 99px 0 0;overflow:hidden}
 .oa-progress .f{height:100%;width:0%;background:linear-gradient(90deg,#b4893a,#eed08a)}
-.oa-exit{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#e6dcc8;border-radius:99px;
-  padding:1.2vmin 2.6vmin;font-size:1.6vmin;font-family:inherit;cursor:pointer}
+.oa-exit{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#efe6d3;border-radius:99px;
+  padding:1.5vmin 3.2vmin;font-size:1.85vmin;font-family:inherit;cursor:pointer;transition:.15s}
+.oa-exit:hover{background:rgba(255,255,255,.12);border-color:rgba(201,163,78,.5)}
 
 /* ===== قفل الشاشة ===== */
 .lock{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:2vmin;text-align:center;padding:6vmin;background:rgba(6,7,9,.988);color:#f2ede3;
+  gap:2.4vmin;text-align:center;padding:6vmin;background:rgba(6,7,9,.988);color:#f2ede3;
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lock-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+  gap:3vmin;padding:4.2vmin 5vmin}
+.lock-top .lk-brand{display:flex;align-items:center;gap:1.4vmin}
+.lock-top .lk-mark{width:6.4vmin;height:6.4vmin;border-radius:1.7vmin;display:grid;place-items:center;
+  background:linear-gradient(160deg,#eed08a,#b4893a);color:#1a1408;font-size:2.3vmin;font-weight:800;letter-spacing:.06em}
+.lock-top .lk-name{display:flex;flex-direction:column;line-height:1.1;text-align:start}
+.lock-top .lk-name b{font-size:2.3vmin;letter-spacing:.24em;color:#f4ead6;font-weight:600}
+.lock-top .lk-name small{font-size:1.35vmin;color:#8f97a4;letter-spacing:.12em;margin-top:.6vmin}
+.lock-top .lk-time{font-size:3.6vmin;font-variant-numeric:tabular-nums;color:#f6efe1;line-height:1}
 .lock[hidden]{display:none}
 .lock .ico{font-size:9vmin;line-height:1}
-.lock .lt{font-size:3.2vmin;font-weight:700}
-.lock .ls{font-size:1.7vmin;color:#98a0ad;max-width:54ch;line-height:1.9}
+.lock .lt{font-size:4.2vmin;font-weight:700;letter-spacing:.01em}
+.lock .ls{font-size:2.05vmin;color:#b3bac6;max-width:52ch;line-height:1.95}
 .unlock{position:relative;overflow:hidden;margin-top:2vmin;border:1px solid rgba(201,163,78,.55);
-  background:rgba(201,163,78,.1);color:#eed08a;border-radius:99px;padding:1.7vmin 3.6vmin;
-  font-size:1.9vmin;font-family:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+  background:rgba(201,163,78,.1);color:#eed08a;border-radius:99px;padding:2vmin 4.4vmin;
+  font-size:2.15vmin;font-family:inherit;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;
+  letter-spacing:.01em}
 .unlock .fillbar{position:absolute;top:0;bottom:0;inset-inline-start:0;width:0%;background:rgba(201,163,78,.4)}
 .unlock span{position:relative}
 
@@ -576,7 +587,11 @@ header{flex-wrap:wrap}
 </section>
 
 <div class="lock" id="lock" hidden>
-  <div class="ico"><svg viewBox="0 0 24 24" style="width:6.5vmin;height:6.5vmin" fill="none" stroke="#c9a34e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="10.4" width="14.8" height="10" rx="2.6"/><path d="M8.2 10.4V7.7a3.8 3.8 0 0 1 7.6 0v2.7"/><circle cx="12" cy="15.4" r="1.1" fill="#c9a34e" stroke="none"/></svg></div>
+  <div class="lock-top">
+    <div class="lk-brand"><span class="lk-mark">LF</span><span class="lk-name"><b>LENA FASHION</b><small>راديو المحل</small></span></div>
+    <span class="lk-time" id="lockTime" dir="ltr">--:--</span>
+  </div>
+  <div class="ico"><svg viewBox="0 0 24 24" style="width:9vmin;height:9vmin" fill="none" stroke="#c9a34e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.6" y="10.4" width="14.8" height="10" rx="2.6"/><path d="M8.2 10.4V7.7a3.8 3.8 0 0 1 7.6 0v2.7"/><circle cx="12" cy="15.4" r="1.1" fill="#c9a34e" stroke="none"/></svg></div>
   <div class="lt" data-i18n="lockedTitle">الشاشة مقفولة</div>
   <div class="ls" data-i18n="lockedHint">عشان محدش يلمسها بالغلط فى المحل. اضغط مطوّل على الزرار اللى تحت لمدة ثانيتين وافتحها.</div>
   <button class="unlock" id="unlockBtn"><span class="fillbar" id="unlockFill"></span><span data-i18n="holdToUnlock">اضغط مطوّل للفتح</span></button>
@@ -2006,6 +2021,7 @@ function tick(){
   var suffix = " " + t(h24 < 12 ? "am" : "pm");
   if(el.clock) el.clock.textContent = timeStr + suffix;
   if(el.oaTime) el.oaTime.textContent = timeStr + suffix;
+  var lk = document.getElementById("lockTime"); if(lk) lk.textContent = timeStr + " " + suffix;
   if(el.oaDate){
     try{
       el.oaDate.textContent = d.toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { weekday:"long", day:"numeric", month:"long" });
