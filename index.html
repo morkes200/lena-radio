@@ -538,7 +538,7 @@ header{flex-wrap:wrap}
           <span class="s-lbl" data-i18n="seasonalId">هوية الكريسماس</span>
         </label>
       </div>
-      <div class="season-note" data-i18n="seasonalHint">بتشتغل فى كل فاصل طول الموسم</div>
+      <div class="season-note" id="seasonNote" data-i18n="seasonalHint">بتشتغل فى كل فاصل طول الموسم</div>
       <div class="folderbar" id="folderBar" hidden>
         <span class="fb-ico"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2h7A1.5 1.5 0 0 1 19 9.5v7A1.5 1.5 0 0 1 17.5 18h-13A1.5 1.5 0 0 1 3 16.5v-9Z"/></svg></span>
         <span class="fb-name" id="folderName"></span>
@@ -713,7 +713,7 @@ var el = {
   btnOnAir: $("btnOnAir"), btnFull: $("btnFull"), btnLock: $("btnLock"), oaFill: $("oaFill"),
   folderBar: $("folderBar"), folderName: $("folderName"), folderUse: $("folderUse"),
   folderForget: $("folderForget"), folderMsg: $("folderMsg"), hint: $("hint"), deck: $("deck"),
-  deckOA: $("deckOA"), seasonal: $("seasonal"), seasonRow: $("seasonRow")
+  deckOA: $("deckOA"), seasonal: $("seasonal"), seasonRow: $("seasonRow"), seasonNote: $("seasonNote")
 };
 
 /* ===== اللغات: عربى (افتراضى) / English ===== */
@@ -1407,6 +1407,7 @@ el.play.addEventListener("click", togglePlay);
 function applySeasonal(){
   if(el.seasonal) el.seasonal.checked = seasonalOn;
   if(el.seasonRow) el.seasonRow.classList.toggle("on", seasonalOn);
+  if(el.seasonNote) el.seasonNote.hidden = !seasonalOn;
 }
 if(el.seasonal){
   el.seasonal.addEventListener("change", function(){
