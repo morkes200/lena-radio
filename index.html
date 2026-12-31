@@ -2019,6 +2019,7 @@ function tick(){
   var h12 = h24 % 12; if(h12 === 0) h12 = 12;
   var timeStr = h12 + ":" + two(d.getMinutes());
   var suffix = " " + t(h24 < 12 ? "am" : "pm");
+  if(lang === "ar") timeStr = timeStr.replace(/[0-9]/g, function(c){ return "٠١٢٣٤٥٦٧٨٩"[+c]; });
   if(el.clock) el.clock.textContent = timeStr + suffix;
   if(el.oaTime) el.oaTime.textContent = timeStr + suffix;
   var lk = document.getElementById("lockTime"); if(lk) lk.textContent = timeStr + " " + suffix;
